@@ -223,3 +223,14 @@ p{margin:0}
 @media (max-width:600px){
   .pains,.scope{grid-template-columns:1fr}
 }
+
+/* Black Friday (ativa até 30/11 pelo main.js) */
+.bf-bar{background:linear-gradient(90deg,var(--navy) 0%,#2a2410 50%,var(--navy) 100%);color:#fff;border-bottom:1px solid rgba(199,165,92,.45);font-size:.88rem}
+.bf-bar__inner{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:9px 0;text-align:center}
+.bf-bar__tag{background:var(--gold-grad);color:var(--navy);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;padding:4px 10px;border-radius:999px}
+.bf-bar b{color:var(--gold-light)}
+.bf-bar s{opacity:.7}
+.bf-bar__count{color:#c9cbd6}
+[hidden]{display:none!important}
+.price--bf .price__desc s{opacity:.75}
+@media (max-width:600px){.bf-bar{font-size:.8rem}.bf-bar__inner{gap:6px}}
