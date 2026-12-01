@@ -1,26 +1,3 @@
-(function () {
-  // Black Friday: cupom BLACK40 até 30/11/2026 23:59 (horário de Brasília). Depois disso a página volta sozinha ao normal.
-  var fim = new Date("2026-11-30T23:59:00-03:00");
-  if (new Date() >= fim) return;
-  window.PLANNER_BF = true;
-  document.querySelectorAll("[data-bf]").forEach(function (el) { el.hidden = false; });
-  document.querySelectorAll("[data-bf-off]").forEach(function (el) { el.hidden = true; });
-  document.querySelectorAll("[data-bf-text]").forEach(function (el) { el.textContent = el.getAttribute("data-bf-text"); });
-  document.querySelectorAll(".js-checkout").forEach(function (a) {
-    var u = new URL(a.getAttribute("href")); u.searchParams.set("cupom", "BLACK40"); a.setAttribute("href", u.toString());
-  });
-  document.body.classList.add("is-bf");
-  var alvo = document.querySelector("[data-bf-count]");
-  function tick() {
-    var r = fim - new Date();
-    if (r <= 0) { location.reload(); return; }
-    var d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60;
-    if (alvo) alvo.textContent = (d ? d + "d " : "") + h + "h " + (m < 10 ? "0" : "") + m + "min";
-  }
-  tick(); setInterval(tick, 30000);
-})();
-
-
 // Repassa os parâmetros de campanha (utm_*, fbclid) da página para o checkout da Greenn
 // e registra o clique no Pixel da Meta quando ele estiver ativo.
 (function () {
@@ -37,7 +14,7 @@
     a.setAttribute("href", url.toString());
     a.addEventListener("click", function () {
       if (typeof window.fbq === "function") {
-        window.fbq("track", "InitiateCheckout", { value: window.PLANNER_BF ? 59.4 : 99, currency: "BRL", content_name: "Diagnostico de Credito" });
+        window.fbq("track", "InitiateCheckout", { value: 99, currency: "BRL", content_name: "Diagnostico de Credito" });
       }
     });
   });
