@@ -34,3 +34,18 @@
     }, { threshold: 0 }).observe(hero);
   }
 })();
+
+(function () {
+  var box = document.getElementById("vsl");
+  if (!box) return;
+  var btn = box.querySelector(".vsl__poster");
+  btn.addEventListener("click", function () {
+    var v = document.createElement("video");
+    v.src = "assets/video/vsl-diagnostico.mp4";
+    v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute("playsinline", ""); v.poster = "assets/img/vsl-diagnostico-capa.jpg";
+    box.appendChild(v); btn.remove();
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    if (typeof window.fbq === "function") window.fbq("trackCustom", "VSLPlay");
+  });
+})();
