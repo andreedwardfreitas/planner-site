@@ -148,6 +148,12 @@ p{margin:0}
 .about__copy{display:flex;flex-direction:column;gap:16px;min-width:0}
 .about__copy p{color:var(--text-soft);max-width:58ch}
 .about__role{font-size:.8rem !important;letter-spacing:.14em;text-transform:uppercase;color:var(--gold) !important}
+.about__facts{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:58ch}
+.about__facts li{border:1px solid var(--line-dark);border-radius:var(--radius);padding:14px 16px;background:var(--navy-2);display:flex;flex-direction:column;gap:2px;min-width:0}
+.about__facts strong{font-family:var(--display);font-size:1.45rem;line-height:1.2;color:var(--gold-light)}
+.about__facts span{font-size:.8rem;line-height:1.35;color:var(--text-soft)}
+.about__creds{font-size:.78rem !important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold) !important}
+@media (max-width:560px){.about__facts{grid-template-columns:1fr}.about__facts li{flex-direction:row;align-items:baseline;gap:10px}}
 .link-arrow{color:#E8CF8B;font-weight:600;font-size:.92rem;text-underline-offset:4px}
 
 /* FAQ */
