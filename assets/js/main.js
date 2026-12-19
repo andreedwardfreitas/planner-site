@@ -1,3 +1,24 @@
+(function () {
+  // Condição de Natal: cupom NATAL87 até 31/12/2026 23:59 (horário de Manaus). Depois disso a página volta sozinha ao normal.
+  var fim = new Date("2026-12-31T23:59:00-04:00");
+  if (new Date() >= fim) return;
+  window.PLANNER_PROMO = true;
+  document.querySelectorAll("[data-promo]").forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll("[data-promo-off]").forEach(function (el) { el.hidden = true; });
+  document.querySelectorAll("[data-promo-text]").forEach(function (el) { el.textContent = el.getAttribute("data-promo-text"); });
+  document.querySelectorAll(".js-checkout").forEach(function (a) {
+    var u = new URL(a.getAttribute("href")); u.searchParams.set("cupom", "NATAL87"); a.setAttribute("href", u.toString());
+  });
+  var alvo = document.querySelector("[data-promo-count]");
+  function tick() {
+    var r = fim - new Date();
+    if (r <= 0) { location.reload(); return; }
+    var d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60;
+    if (alvo) alvo.textContent = (d ? d + "d " : "") + h + "h " + (m < 10 ? "0" : "") + m + "min";
+  }
+  tick(); setInterval(tick, 30000);
+})();
+
 // Repassa os parâmetros de campanha (utm_*, fbclid) da página para o checkout da Greenn
 // e registra o clique no Pixel da Meta quando ele estiver ativo.
 (function () {
@@ -14,7 +35,7 @@
     a.setAttribute("href", url.toString());
     a.addEventListener("click", function () {
       if (typeof window.fbq === "function") {
-        window.fbq("track", "InitiateCheckout", { value: 99, currency: "BRL", content_name: "Diagnostico de Credito" });
+        window.fbq("track", "InitiateCheckout", { value: window.PLANNER_PROMO ? 87 : 99, currency: "BRL", content_name: "Diagnostico de Credito" });
       }
     });
   });

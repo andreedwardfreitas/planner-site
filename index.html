@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261202">
+<link rel="stylesheet" href="assets/css/style.css?v=20261218">
 
 <!-- Meta Pixel "Planner Site" (portfólio Planner Consultoria) -->
 <script>
@@ -42,6 +42,14 @@ fbq('init','1871145557351115');fbq('track','PageView');
 </head>
 <body>
 
+<div class="bf-bar" data-promo hidden>
+  <div class="wrap bf-bar__inner">
+    <span class="bf-bar__tag">Condição de Natal</span>
+    <span>Diagnóstico de <s>R$ 99</s> por <b>R$ 87</b>. Tem empresa? CPF + CNPJ por <b>R$ 150</b> no total.</span>
+    <span class="bf-bar__count">Termina em <b data-promo-count>31/12</b></span>
+  </div>
+</div>
+
 <header class="topbar">
   <div class="wrap topbar__inner">
     <a href="#inicio" class="topbar__logo" aria-label="Planner Consultoria, início">
@@ -65,9 +73,13 @@ fbq('init','1871145557351115');fbq('track','PageView');
         <p class="eyebrow">Diagnóstico de crédito · Pessoa física e empresa</p>
         <h1>O banco já deu uma nota para você. <em>Você sabe qual é?</em></h1>
         <p class="hero__lead">Antes de pedir crédito de novo, descubra o que o banco enxerga no seu CPF ou CNPJ: o rating, os riscos que pesam na análise e o que resolver primeiro.</p>
-        <div class="price">
+        <div class="price" data-promo-off>
           <div class="price__value"><span>R$</span>99</div>
           <div class="price__desc">Pagamento único<br>Contato da equipe em até 48h úteis</div>
+        </div>
+        <div class="price price--bf" data-promo hidden>
+          <div class="price__value"><span>R$</span>87</div>
+          <div class="price__desc">De <s>R$ 99</s> na condição de Natal, até 31/12<br>Cupom NATAL87 já aplicado no checkout</div>
         </div>
         <p class="price__credit">Se você seguir com o rating em até 30 dias, o valor pago no diagnóstico é abatido.</p>
         <div class="hero__actions">
@@ -211,7 +223,7 @@ fbq('init','1871145557351115');fbq('track','PageView');
       <ol class="steps">
         <li class="step">
           <span class="step__n">01</span>
-          <div><h3>Você garante o diagnóstico</h3><p>Pagamento único de R$ 99 em ambiente seguro.</p></div>
+          <div><h3>Você garante o diagnóstico</h3><p data-promo-text="Pagamento único de R$ 87 até 31/12, em ambiente seguro.">Pagamento único de R$ 99 em ambiente seguro.</p></div>
         </li>
         <li class="step">
           <span class="step__n">02</span>
@@ -223,7 +235,7 @@ fbq('init','1871145557351115');fbq('track','PageView');
         </li>
         <li class="step">
           <span class="step__n">04</span>
-          <div><h3>Você recebe o diagnóstico</h3><p>O dossiê de crédito com a leitura da Planner e o plano de prioridades. Seguir com o rating é escolha sua, e os R$ 99 são abatidos se for em até 30 dias.</p></div>
+          <div><h3>Você recebe o diagnóstico</h3><p>O dossiê de crédito com a leitura da Planner e o plano de prioridades. Seguir com o rating é escolha sua, e o valor pago é abatido se for em até 30 dias.</p></div>
         </li>
       </ol>
       <div class="center">
@@ -327,7 +339,7 @@ fbq('init','1871145557351115');fbq('track','PageView');
         </details>
         <details>
           <summary>E se eu decidir fazer o rating com a Planner?</summary>
-          <p>Os R$ 99 pagos no diagnóstico são abatidos do valor do rating, desde que a contratação seja feita em até 30 dias após o pagamento do diagnóstico.</p>
+          <p>O valor pago no diagnóstico é abatido do valor do rating, desde que a contratação seja feita em até 30 dias após o pagamento do diagnóstico.</p>
         </details>
       </div>
       <p class="faq__more">Ficou alguma dúvida? <a class="js-wa" href="https://wa.me/5592995238398?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Planner%20e%20quero%20entender%20o%20diagn%C3%B3stico%20de%20cr%C3%A9dito." target="_blank" rel="noopener" data-cta="faq">Converse com a Planner no WhatsApp</a></p>
@@ -339,7 +351,7 @@ fbq('init','1871145557351115');fbq('track','PageView');
     <div class="wrap final__inner">
       <img class="final__logo" src="assets/img/logo-principal.png" alt="" width="360" height="281" loading="lazy">
       <h2>Descubra sua nota <em>antes do banco.</em></h2>
-      <p>Diagnóstico de crédito por R$ 99, abatidos do rating se você seguir em até 30 dias. A equipe da Planner entra em contato em até 48h úteis após a confirmação do pagamento.</p>
+      <p data-promo-text="Condição de Natal: diagnóstico de crédito de R$ 99 por R$ 87 até 31/12, abatidos do rating se você seguir em até 30 dias. Tem empresa? CPF + CNPJ por R$ 150 no total. A equipe da Planner entra em contato em até 48h úteis após a confirmação do pagamento.">Diagnóstico de crédito por R$ 99, abatidos do rating se você seguir em até 30 dias. A equipe da Planner entra em contato em até 48h úteis após a confirmação do pagamento.</p>
       <div class="final__actions">
         <a class="btn btn--gold js-checkout" href="https://payfast.greenn.com.br/155834?ch_id=145132" data-cta="final">Quero meu diagnóstico</a>
         <a class="btn btn--ghost js-wa" href="https://wa.me/5592995238398?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Planner%20e%20quero%20entender%20o%20diagn%C3%B3stico%20de%20cr%C3%A9dito." target="_blank" rel="noopener" data-cta="final">Falar no WhatsApp</a>
@@ -360,9 +372,9 @@ fbq('init','1871145557351115');fbq('track','PageView');
 </footer>
 
 <div class="mobile-cta">
-  <a class="btn btn--gold js-checkout" href="https://payfast.greenn.com.br/155834?ch_id=145132" data-cta="barra-mobile">Fazer diagnóstico · R$ 99</a>
+  <a class="btn btn--gold js-checkout" href="https://payfast.greenn.com.br/155834?ch_id=145132" data-cta="barra-mobile" data-promo-text="Fazer diagnóstico · R$ 87">Fazer diagnóstico · R$ 99</a>
 </div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=20261218" defer></script>
 </body>
 </html>
